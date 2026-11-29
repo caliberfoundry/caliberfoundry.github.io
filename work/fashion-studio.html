@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://get.geojs.io https://ntfy.sh http://localhost:4173; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;" />
+  <title>Fashion &amp; Product Media Studio | Caliber Foundry</title>
+  <meta name="description" content="On-model apparel lookbooks converted from flat-lay photography plus multi-shot vertical commercials and hybrid creator product ads delivered asynchronously in 48 hours." />
+  <link rel="canonical" href="https://caliberfoundry.com/work/fashion-studio.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Caliber Foundry" />
+  <meta property="og:title" content="Fashion &amp; Product Media Studio | Caliber Foundry" />
+  <meta property="og:description" content="Consistent on-model apparel lookbooks and multi-shot vertical product commercials built from existing flat-lay SKU photography." />
+  <meta property="og:url" content="https://caliberfoundry.com/work/fashion-studio.html" />
+  <meta property="og:image" content="https://caliberfoundry.com/assets/videos/fashion/poster-hero-commercial.jpg" />
+  <meta property="og:image:width" content="1080" />
+  <meta property="og:image:height" content="1920" />
+  <meta property="og:image:alt" content="Caliber Foundry vertical apparel commercial showcase" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@CaliberFoundry" />
+  <meta name="twitter:title" content="Fashion &amp; Product Media Studio | Caliber Foundry" />
+  <meta name="twitter:description" content="On-model catalog lookbooks and vertical product commercials delivered asynchronously in 48 hours." />
+  <meta name="twitter:image" content="https://caliberfoundry.com/assets/videos/fashion/poster-hero-commercial.jpg" />
+  <meta name="theme-color" content="#141413" />
+  <link rel="icon" href="../assets/brand/caliberfoundry-mark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --cf-bg-paper: #F6F4EF;
+      --cf-bg-stone: #ECE9E1;
+      --cf-bg-surface: #FFFFFF;
+      --cf-bg-ink-panel: #141413;
+      --cf-ink-primary: #141413;
+      --cf-ink-secondary: #52514E;
+      --cf-ink-muted: #65625D;
+      --cf-ink-on-dark: #F6F4EF;
+      --cf-rule-strong: #D4D1C8;
+      --cf-rule-mid: #E4E2DD;
+      --cf-accent-primary: #C8431F;
+      --cf-accent-hover: #A33418;
+      --cf-accent-tint: #FBEBE4;
+      --cf-forest-pass: #1A5638;
+      --cf-forest-tint: #F0FDF4;
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body, h1, h2, h3, p, figure { margin: 0; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--cf-bg-paper);
+      color: var(--cf-ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-underline-offset: 0.25em; }
+    :focus-visible { outline: 3px solid var(--cf-accent-primary); outline-offset: 3px; }
+
+    .bound {
+      width: min(100% - clamp(32px, 6vw, 96px), 1200px);
+      margin-inline: auto;
+    }
+
+    .skip {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .skip:focus {
+      position: fixed;
+      z-index: 20;
+      top: 10px;
+      left: 10px;
+      width: auto;
+      height: auto;
+      clip-path: none;
+      background: var(--cf-bg-surface);
+      padding: 10px 14px;
+      border: 1px solid var(--cf-ink-primary);
+    }
+
+    .masthead {
+      background: var(--cf-bg-ink-panel);
+      color: var(--cf-ink-on-dark);
+      border-bottom: 1px solid #2c2b29;
+    }
+    .mast-row, .foot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      min-height: 68px;
+    }
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .wordmark-mark {
+      width: 10px;
+      height: 10px;
+      background: var(--cf-accent-primary);
+      display: inline-block;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+    }
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #E7E4DC;
+    }
+    nav a:hover { color: #FFFFFF; text-decoration: underline; }
+
+    .hero {
+      padding-block: clamp(36px, 5vw, 68px);
+      border-bottom: 1px solid var(--cf-rule-strong);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+    }
+    .eyebrow {
+      font: 500 12px/1.4 var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cf-accent-primary);
+      margin-bottom: 14px;
+    }
+    h1, h2 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.03;
+    }
+    h1 { font-size: clamp(2.5rem, 4.7vw, 4.1rem); margin-bottom: 18px; }
+    h2 { font-size: clamp(2rem, 3.4vw, 3rem); margin-bottom: 12px; }
+    h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.015em; }
+    .lead {
+      font-size: 1.08rem;
+      color: var(--cf-ink-secondary);
+      max-width: 56ch;
+      margin-bottom: 24px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 11px 20px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--cf-accent-primary);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--cf-accent-hover); }
+    .btn-secondary {
+      background: var(--cf-bg-surface);
+      border-color: var(--cf-rule-strong);
+      color: var(--cf-ink-primary);
+    }
+    .btn-secondary:hover { border-color: var(--cf-ink-primary); }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .kpi-box {
+      background: var(--cf-bg-surface);
+      border: 1px solid var(--cf-rule-mid);
+      padding: 14px;
+      border-radius: 4px;
+    }
+    .kpi-val {
+      font: 600 1.05rem/1.3 var(--font-mono);
+      color: var(--cf-ink-primary);
+      margin-bottom: 4px;
+    }
+    .kpi-lbl {
+      font-size: 12px;
+      color: var(--cf-ink-muted);
+      line-height: 1.4;
+    }
+
+    .reel-card {
+      background: var(--cf-bg-surface);
+      border: 1px solid var(--cf-rule-strong);
+      border-radius: 6px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .reel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tag-pill {
+      display: inline-block;
+      font: 500 11px/1.2 var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 8px;
+      border-radius: 3px;
+      background: var(--cf-forest-tint);
+      color: var(--cf-forest-pass);
+      border: 1px solid #BBF7D0;
+      white-space: nowrap;
+    }
+    .video-frame {
+      width: 100%;
+      max-width: 340px;
+      margin-inline: auto;
+      aspect-ratio: 9 / 16;
+      background: #141413;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--cf-rule-mid);
+    }
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .meta-mono {
+      font: 500 12px/1.5 var(--font-mono);
+      color: var(--cf-ink-muted);
+    }
+    .card-copy {
+      font-size: 0.94rem;
+      color: var(--cf-ink-secondary);
+    }
+
+    .section {
+      padding-block: clamp(40px, 5vw, 68px);
+      border-bottom: 1px solid var(--cf-rule-mid);
+    }
+    .section-stone {
+      background: var(--cf-bg-stone);
+    }
+    .section-head {
+      max-width: 68ch;
+      margin-bottom: 28px;
+    }
+    .section-head p { color: var(--cf-ink-secondary); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .lookbook-card {
+      background: var(--cf-bg-surface);
+      border: 1px solid var(--cf-rule-strong);
+      border-radius: 6px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .lookbook-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+      border: 1px solid var(--cf-rule-mid);
+    }
+
+    .offer-card {
+      background: var(--cf-bg-surface);
+      border: 1px solid var(--cf-rule-strong);
+      border-radius: 6px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .offer-price {
+      font: 600 1.65rem/1.2 var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--cf-ink-primary);
+    }
+    .offer-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--cf-ink-secondary);
+      font-size: 0.94rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    footer {
+      background: var(--cf-bg-ink-panel);
+      color: var(--cf-ink-on-dark);
+      padding-block: 16px;
+    }
+    footer nav a { color: #D4D1C8; font-size: 13px; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .grid-2, .grid-3, .kpi-strip {
+        grid-template-columns: 1fr;
+      }
+      .video-frame { max-width: 380px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to portfolio</a>
+
+  <header class="masthead">
+    <div class="bound mast-row">
+      <a class="wordmark" href="../">
+        <span class="wordmark-mark" aria-hidden="true"></span>
+        <span>Caliber Foundry</span>
+      </a>
+      <nav aria-label="Portfolio sections">
+        <a href="#reels">Video Reels</a>
+        <a href="#lookbook">Lookbook Pairs</a>
+        <a href="#packages">48h Pilots</a>
+        <a href="../#work">All Work</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="bound hero-grid">
+        <div>
+          <p class="eyebrow">Apparel &amp; Product Media Studio · 100% Async</p>
+          <h1 id="hero-heading">Catalog lookbooks &amp; multi-shot commercials from flat-lay photos.</h1>
+          <p class="lead">
+            Turn supplier packshots, flat-lays, and ghost-mannequin garments into one brand-consistent model line and conversion-ready vertical 9:16 video ads in 48 hours, with zero sample shipping and zero status calls.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" data-native-mailto="1" href="mailto:engineering@caliberfoundry.com?subject=Paid%2048h%20Apparel%20Pilot%20Brief%20-%20Caliber%20Foundry">Start 48h Paid Pilot Brief</a>
+            <a class="btn btn-secondary" href="#reels">Watch Sample Reels</a>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <div class="kpi-val">1 Model</div>
+              <div class="kpi-lbl">Unified face, skin tone &amp; studio lighting locked across every SKU</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val">1080x1920</div>
+              <div class="kpi-lbl">Native 9:16 H.264/AAC MP4s built for Shopify, Meta &amp; TikTok Shop</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val">48 Hours</div>
+              <div class="kpi-lbl">Written brief intake, side-by-side proofing sheets &amp; async delivery</div>
+            </div>
+          </div>
+        </div>
+
+        <article class="reel-card" aria-label="Flagship 5-scene apparel commercial player">
+          <div class="reel-head">
+            <div>
+              <h3>Flagship 5-Scene Apparel Commercial</h3>
+              <p class="meta-mono">18.88s · 9:16 1080x1920 · 24fps H.264/AAC</p>
+            </div>
+            <span class="tag-pill">Reel 01 · Hero Spot</span>
+          </div>
+          <div class="video-frame">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              width="1080"
+              height="1920"
+              poster="../assets/videos/fashion/poster-hero-commercial.jpg"
+            >
+              <source src="../assets/videos/fashion/hero-commercial-multishot.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <p class="card-copy">
+            Chest-up presenter opening with smooth dolly-back preserving exact mid-thigh hemline length, front textile push-in, naturalistic 360-degree on-model turn, full rear detail view, and closing smile packshot.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="reels" aria-labelledby="reels-heading">
+      <div class="bound">
+        <header class="section-head">
+          <p class="eyebrow">Vertical Video Portfolio · Real Output Samples</p>
+          <h2 id="reels-heading">Full-garment product motion &amp; hybrid direct-response hooks.</h2>
+          <p>
+            Two complementary vertical formats engineered from a single flat-lay garment reference: silent tactile front-and-back storytelling for product pages, paired with fast-hook hybrid ads anchored directly on real product pixels.
+          </p>
+        </header>
+
+        <div class="grid-2">
+          <article class="reel-card">
+            <div class="reel-head">
+              <div>
+                <h3>Full-Garment Front &amp; Back Product Showcase</h3>
+                <p class="meta-mono">9.58s · 1080x1920 @ 24fps · 0.25s Crossfade</p>
+              </div>
+              <span class="tag-pill">Reel 02 · Front + Back</span>
+            </div>
+            <div class="video-frame">
+              <video
+                controls
+                loading="lazy"
+                playsinline
+                preload="metadata"
+                width="1080"
+                height="1920"
+                poster="../assets/videos/fashion/poster-front-back.jpg"
+              >
+                <source src="../assets/videos/fashion/product-front-back-showcase.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <p class="card-copy">
+              Uncropped studio establishing view across warm sunlit travertine and textured linen before pushing smoothly onto collar labels, gold dome buttons, and stitch weave, followed by a clean rear view free of phantom buttons or pockets.
+            </p>
+          </article>
+
+          <article class="reel-card">
+            <div class="reel-head">
+              <div>
+                <h3>Hybrid Presenter Hook + Real Product Cutaway</h3>
+                <p class="meta-mono">5.00s · 1080x1920 @ 25fps · Stereo Audio</p>
+              </div>
+              <span class="tag-pill">Reel 03 · Paid Ad Hook</span>
+            </div>
+            <div class="video-frame">
+              <video
+                controls
+                loading="lazy"
+                playsinline
+                preload="metadata"
+                width="1080"
+                height="1920"
+                poster="../assets/videos/fashion/poster-hybrid-ugc.jpg"
+              >
+                <source src="../assets/videos/fashion/hybrid-ugc-hook-cutaway.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <p class="card-copy">
+              Crisp chest-up brand demonstrator delivery framed cleanly for Meta Ads and TikTok Shop compliance, cutting seamlessly mid-hook into macro zoom detail built directly from the untouched flat-lay source image.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-stone" id="lookbook" aria-labelledby="lookbook-heading">
+      <div class="bound">
+        <header class="section-head">
+          <p class="eyebrow">Catalog Conversion Proof · 4 Distinct SKU Types</p>
+          <h2 id="lookbook-heading">One canonical model across knitwear, prints, bags &amp; denim.</h2>
+          <p>
+            Every still frame below places the original flat-lay garment or accessory on the same locked brand model while preserving curved chest typography, button counts, fabric weave, and clean hand anatomy.
+          </p>
+        </header>
+
+        <div class="grid-2">
+          <figure class="lookbook-card">
+            <h3>SKU 01 · Curved Chest Print &amp; Heavy Jersey Tee</h3>
+            <img
+              src="../assets/fashion-studio/lookbook-sku1-graphic-tee.jpg"
+              loading="lazy"
+              width="1680"
+              height="620"
+              alt="Flat-lay graphic t-shirt converted into three consistent on-model catalog poses preserving chest lettering and artwork"
+            />
+            <figcaption class="card-copy">
+              Retained multi-line curved typography and chest illustration geometry across front and three-quarter studio angles with natural matte skin lighting.
+            </figcaption>
+          </figure>
+
+          <figure class="lookbook-card">
+            <h3>SKU 02 · Open-Knit Polo Mini Dress</h3>
+            <img
+              src="../assets/fashion-studio/lookbook-sku2-knit-polo-dress.jpg"
+              loading="lazy"
+              width="1680"
+              height="620"
+              alt="Flat-lay cream open-knit polo dress placed on the same canonical model preserving five gold buttons and four pockets"
+            />
+            <figcaption class="card-copy">
+              Maintained exact vertical crochet open-knit texture, navy scalloped collar and hem trim, five gold placket buttons, and four contrast patch pockets.
+            </figcaption>
+          </figure>
+
+          <figure class="lookbook-card">
+            <h3>SKU 03 · Structured Pebbled Leather Tote</h3>
+            <img
+              src="../assets/fashion-studio/lookbook-sku3-leather-tote.jpg"
+              loading="lazy"
+              width="1680"
+              height="620"
+              alt="White structured leather handbag held naturally by the model preserving handle geometry and metal hardware"
+            />
+            <figcaption class="card-copy">
+              Natural wrist and hand grip geometry without finger fusion while keeping rigid trapezoidal silhouette, stitching lines, and buckle hardware exact.
+            </figcaption>
+          </figure>
+
+          <figure class="lookbook-card">
+            <h3>SKU 04 · Washed Indigo Denim Overshirt</h3>
+            <img
+              src="../assets/fashion-studio/lookbook-sku4-indigo-overshirt.jpg"
+              loading="lazy"
+              width="1680"
+              height="620"
+              alt="Washed indigo denim overshirt flat-lay transferred onto the locked model with authentic twill texture and curved hem"
+            />
+            <figcaption class="card-copy">
+              Preserved washed denim twill grain, pearlized snap spacing, chest pocket alignment, and curved shirttail drape without synthetic smoothing.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="packages" aria-labelledby="packages-heading">
+      <div class="bound">
+        <header class="section-head">
+          <p class="eyebrow">Productized B2B Scope · 100% Async</p>
+          <h2 id="packages-heading">Start with one proof SKU or a 48-hour pilot.</h2>
+          <p>
+            Send clean flat-lay photos and written notes via email or project portal. All proofs include side-by-side source comparison sheets and clear commercial rights.
+          </p>
+        </header>
+
+        <div class="grid-3">
+          <article class="offer-card">
+            <h3>Single-SKU Proof Entry</h3>
+            <p class="offer-price">$75 - $140</p>
+            <ul class="offer-list">
+              <li>$75 for 1 complex Lookbook SKU (24h turnaround).</li>
+              <li>$140 for 1 Hero Product Video (Front/Back or Hybrid Hook).</li>
+              <li>100% credited toward any 48h Pilot Pack within 7 days.</li>
+            </ul>
+          </article>
+
+          <article class="offer-card">
+            <h3>48-Hour Paid Pilot Pack</h3>
+            <p class="offer-price">$390 - $880</p>
+            <ul class="offer-list">
+              <li>$490: 10 flat-lay SKUs on 1 consistent virtual model + QA sheet.</li>
+              <li>$390: 3 vertical 9:16 Hybrid Product Ad variations.</li>
+              <li>$880 Combined Bundle: 10 Lookbook Stills + 3 Video Ads.</li>
+            </ul>
+          </article>
+
+          <article class="offer-card">
+            <h3>Monthly Catalog Retainer</h3>
+            <p class="offer-price">$1,450 - $2,600<small>/mo</small></p>
+            <ul class="offer-list">
+              <li>Starter ($1,450/mo): Up to 30 SKUs + 4 video ad refreshes.</li>
+              <li>Scale ($2,600/mo): Up to 80 SKUs + 8 video creatives.</li>
+              <li>Exclusive brand-locked model profile across seasonal drops.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="bound foot-row">
+      <a class="wordmark" href="../">Caliber Foundry</a>
+      <nav aria-label="Footer links">
+        <a href="../privacy.html">Privacy</a>
+        <a href="../refund-policy.html">Refund policy</a>
+        <a href="mailto:engineering@caliberfoundry.com" data-native-mailto="1">engineering@caliberfoundry.com</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function syncReducedMotion(prefersReducedMotion) {
+        if (!prefersReducedMotion) return;
+        for (const video of document.querySelectorAll('video[autoplay]')) {
+          video.removeAttribute('autoplay');
+          video.pause();
+        }
+      }
+      syncReducedMotion(reducedMotionQuery.matches);
+      reducedMotionQuery.addEventListener('change', (ev) => syncReducedMotion(ev.matches));
+
+      // Feature-detect native media lazy loading on HTMLMediaElement.prototype per modern-web-guidance
+      const supportsLazyMedia = Object.hasOwn(HTMLMediaElement.prototype, 'loading');
+      if (!supportsLazyMedia) {
+        const lazyMedia = document.querySelectorAll('video[loading="lazy"]');
+        const observer = new IntersectionObserver((entries, obs) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const media = entry.target;
+            if (media.dataset.poster) {
+              media.poster = media.dataset.poster;
+              delete media.dataset.poster;
+            }
+            if (media.dataset.preload) {
+              media.preload = media.dataset.preload;
+              delete media.dataset.preload;
+            }
+            for (const srcEl of media.querySelectorAll('source[data-src]')) {
+              srcEl.src = srcEl.dataset.src;
+              delete srcEl.dataset.src;
+            }
+            media.load();
+            obs.unobserve(media);
+          }
+        }, { rootMargin: '250px 0px' });
+
+        for (const media of lazyMedia) {
+          if (media.hasAttribute('poster')) {
+            media.dataset.poster = media.getAttribute('poster');
+            media.removeAttribute('poster');
+          }
+          if (media.hasAttribute('preload') && media.getAttribute('preload') !== 'none') {
+            media.dataset.preload = media.getAttribute('preload');
+          }
+          media.preload = 'none';
+          for (const srcEl of media.querySelectorAll('source[src]')) {
+            srcEl.dataset.src = srcEl.getAttribute('src');
+            srcEl.removeAttribute('src');
+          }
+          observer.observe(media);
+        }
+      }
+    })();
+  </script>
+  <script src="/assets/js/cf-telemetry.js" defer></script>
+</body>
+</html>
