@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://get.geojs.io https://ntfy.sh http://localhost:4173; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;" />
+  <title>Zero-Browser MCP Data Extraction: Measuring Latency &amp; Economics Across App Store, E-Commerce &amp; Substack APIs | Caliber Foundry</title>
+  <meta name="description" content="Measured latency, JSON payload sizes, and Pay-Per-Event unit economics for direct HTTP MCP extractors across Apple iTunes, Shopify/WooCommerce, and Substack endpoints vs headless Chromium." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://caliberfoundry.com/insights/zero-browser-mcp-extraction-benchmark.html" />
+  <link rel="alternate" type="text/plain" href="https://caliberfoundry.com/llms.txt" title="LLM Context &amp; Capabilities Index" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Caliber Foundry" />
+  <meta property="og:title" content="Zero-Browser MCP Data Extraction: Latency &amp; Economics Benchmark" />
+  <meta property="og:description" content="Empirical wall-clock latency (530ms-2.45s), payload sizes, and RFC 6890 SSRF architecture for structured MCP servers without Chromium." />
+  <meta property="og:url" content="https://caliberfoundry.com/insights/zero-browser-mcp-extraction-benchmark.html" />
+  <meta property="og:image" content="https://caliberfoundry.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@CaliberFoundry" />
+  <meta name="twitter:title" content="Zero-Browser MCP Data Extraction Benchmark | Caliber Foundry" />
+  <meta name="twitter:description" content="Why structured HTTP+RSS+DNS MCP extractors outperform headless Playwright for App Store ASO, Shopify/WooCommerce catalogs, and Substack analytics." />
+  <meta name="twitter:image" content="https://caliberfoundry.com/og-image.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Zero-Browser MCP Data Extraction: Measuring Latency & Economics Across App Store, E-Commerce & Substack APIs","datePublished":"2026-12-02","description":"Live wall-clock measurements and unit economics for zero-browser Streamable HTTP MCP extractors.","url":"https://caliberfoundry.com/insights/zero-browser-mcp-extraction-benchmark.html","author":{"@type":"Organization","name":"Caliber Foundry","url":"https://caliberfoundry.com/"}}</script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    :root {
+      --cf-bg-paper: #F6F4EF;
+      --cf-bg-stone: #ECE9E1;
+      --cf-bg-surface: #FFFFFF;
+      --cf-bg-ink-panel: #141413;
+      --cf-ink-primary: #141413;
+      --cf-ink-secondary: #4A4842;
+      --cf-ink-muted: #65625D;
+      --cf-ink-on-dark: #F6F4EF;
+      --cf-rule-strong: #141413;
+      --cf-rule-mid: #C9C4B8;
+      --cf-rule-subtle: #DFDBD2;
+      --cf-accent-primary: #C8431F;
+      --cf-accent-hover: #A63415;
+      --font-display: 'Instrument Serif', 'Newsreader', Georgia, serif;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--cf-bg-paper); color: var(--cf-ink-primary); font-family: var(--font-sans); line-height: 1.65; overflow-x: hidden; }
+    .site-header { border-bottom: 1px solid var(--cf-rule-mid); background: var(--cf-bg-paper); }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--cf-ink-primary); }
+    .brand-mark { width: 28px; height: 28px; background: var(--cf-ink-primary); color: var(--cf-ink-on-dark); font-family: var(--font-mono); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; position: relative; }
+    .brand-mark::after { content: ""; position: absolute; top: 3px; right: 3px; width: 5px; height: 5px; background: var(--cf-accent-primary); }
+    .brand-name { font-family: var(--font-display); font-size: 23px; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; padding: 9px 15px; border-radius: 2px; border: 1px solid var(--cf-rule-strong); text-decoration: none; background: var(--cf-bg-surface); color: var(--cf-ink-primary); box-shadow: 2px 2px 0 var(--cf-rule-strong); }
+    .btn-primary { background: var(--cf-accent-primary); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--cf-accent-hover); }
+    .article-shell { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+    .breadcrumb { font-family: var(--font-mono); font-size: 12px; color: var(--cf-ink-muted); text-decoration: none; display: inline-block; margin-bottom: 20px; }
+    .breadcrumb:hover { color: var(--cf-accent-primary); }
+    .meta-strip { display: flex; flex-wrap: wrap; gap: 12px 20px; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cf-ink-muted); border-top: 1px solid var(--cf-rule-strong); border-bottom: 1px solid var(--cf-rule-mid); padding: 10px 0; margin-bottom: 24px; }
+    .meta-strip .tag-accent { color: var(--cf-accent-primary); font-weight: 600; }
+    h1.article-title { font-family: var(--font-display); font-size: clamp(32px, 5vw, 50px); font-weight: 400; line-height: 1.07; letter-spacing: -0.02em; margin-bottom: 18px; }
+    .article-lede { font-family: var(--font-serif); font-size: 20px; line-height: 1.6; color: var(--cf-ink-secondary); margin-bottom: 30px; }
+    .cta-inline { background: var(--cf-bg-surface); border: 1px solid var(--cf-rule-strong); padding: 22px 24px; margin: 28px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .cta-inline-label { font-family: var(--font-mono); font-size: 11px; color: var(--cf-accent-primary); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; display: block; margin-bottom: 4px; }
+    .cta-inline h3 { font-family: var(--font-display); font-size: 24px; font-weight: 400; }
+    .prose { font-family: var(--font-serif); font-size: 18px; line-height: 1.72; }
+    .prose h2 { font-family: var(--font-display); font-size: 31px; font-weight: 400; line-height: 1.15; margin: 40px 0 16px; padding-top: 20px; border-top: 1px solid var(--cf-rule-mid); }
+    .prose p { margin-bottom: 18px; }
+    .prose ul { margin: 0 0 22px 22px; }
+    .prose li { margin-bottom: 9px; }
+    .prose code { font-family: var(--font-mono); font-size: 13.5px; background: var(--cf-bg-stone); padding: 2px 5px; border: 1px solid var(--cf-rule-mid); overflow-wrap: anywhere; }
+    .code-panel { background: var(--cf-bg-ink-panel); color: var(--cf-ink-on-dark); font-family: var(--font-mono); font-size: 12.5px; line-height: 1.65; padding: 18px 20px; border: 1px solid var(--cf-rule-strong); margin: 24px 0; overflow-x: auto; }
+    .table-wrap { width: 100%; overflow-x: auto; margin: 24px 0; border: 1px solid var(--cf-rule-strong); background: var(--cf-bg-surface); }
+    .data-table { width: 100%; min-width: 640px; border-collapse: collapse; font-family: var(--font-sans); font-size: 13.5px; }
+    .data-table th, .data-table td { padding: 10px 13px; border-bottom: 1px solid var(--cf-rule-subtle); text-align: left; vertical-align: top; }
+    .data-table th { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; background: var(--cf-bg-stone); border-bottom: 1px solid var(--cf-rule-strong); }
+    .mono { font-family: var(--font-mono); }
+    .site-footer { border-top: 1px solid var(--cf-rule-mid); padding: 26px 24px; font-family: var(--font-mono); font-size: 12px; color: var(--cf-ink-muted); max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    .site-footer a { color: var(--cf-ink-primary); text-decoration: none; }
+    @media (max-width: 720px) {
+      .article-shell { padding: 28px 16px 60px; }
+      .header-inner { padding: 14px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../" class="brand"><span class="brand-mark">CF</span><span class="brand-name">Caliber Foundry</span></a>
+      <div class="header-actions">
+        <a href="./" class="btn"><span>All Insights</span></a>
+        <a href="../mcp/" class="btn btn-primary"><span>Explore All 8 MCP Tools</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <a href="./" class="breadcrumb">&larr; Engineering insights</a>
+    <div class="meta-strip">
+      <span class="tag-accent">MONOGRAPH // 08</span>
+      <span>DATE: 2026-12-02</span>
+      <span>RUNTIME: NODE 26 HTTP + RSS + DNS</span>
+      <span>COST FLOOR: $0.0005–$0.003 / EVENT</span>
+    </div>
+
+    <h1 class="article-title">Zero-Browser MCP Data Extraction: Measuring Latency &amp; Economics Across App Store, E-Commerce &amp; Substack APIs</h1>
+    <p class="article-lede">AI agents calling tools over Streamable HTTP fail quickly when backed by multi-second Chromium containers. By targeting canonical JSON, Atom/RSS, and DNS endpoints directly inside thin Node runtimes, our extractors complete live requests in 530 ms to 2.45 s with compact token footprints and zero browser proxy overhead.</p>
+
+    <div class="cta-inline">
+      <div>
+        <span class="cta-inline-label">Hosted Apify Actors &amp; Local CLIs</span>
+        <h3>Connect via Apify MCP or download standalone Node 20+ skills</h3>
+      </div>
+      <div class="header-actions">
+        <a href="https://apify.com/caliberfoundry/apple-app-store-aso-reviews-mcp" class="btn" rel="noopener noreferrer" target="_blank">App Store ASO MCP</a>
+        <a href="https://apify.com/caliberfoundry/shopify-woocommerce-store-intel-mcp" class="btn btn-primary" rel="noopener noreferrer" target="_blank">Shopify / Woo MCP</a>
+      </div>
+    </div>
+
+    <article class="prose">
+      <h2>Measured Wall-Clock Extraction Runs (2026-12-02)</h2>
+      <p>Every run below executed end-to-end against live production targets using our standalone zero-dependency Node CLIs, including full JSON parsing, metric aggregation, and RFC 6890 SSRF validation:</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Extractor / Skill</th>
+              <th>Live Target &amp; Scope</th>
+              <th>Protocol Path</th>
+              <th>Wall Clock</th>
+              <th>Output Size</th>
+              <th>MCP PPE Rate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Substack Intel</strong></td><td><span class="mono">newsletter.pragmaticengineer.com</span> (10 posts)</td><td><code>/api/v1/archive</code> + RSS fallback</td><td class="mono">530 ms</td><td class="mono">8,247 B</td><td class="mono">$0.002 / post</td></tr>
+            <tr><td><strong>Substack Intel</strong></td><td><span class="mono">lennysnewsletter.com</span> (10 posts, 80% paid)</td><td><code>/api/v1/archive</code> JSON</td><td class="mono">540 ms</td><td class="mono">7,197 B</td><td class="mono">$0.002 / post</td></tr>
+            <tr><td><strong>Apple App Store ASO</strong></td><td>Keyword <code>notion</code> (6 apps) + 10 RSS reviews (<span class="mono">1232780281</span>)</td><td>iTunes Search + RSS JSON/XML</td><td class="mono">899 ms</td><td class="mono">13,836 B</td><td class="mono">$0.002 app · $0.0005 rev</td></tr>
+            <tr><td><strong>Shopify Store Intel</strong></td><td><span class="mono">allbirds.com</span> (322 SKUs profiled, 10 SKUs + apps)</td><td><code>/meta.json</code> + <code>/products.json</code></td><td class="mono">1,173 ms</td><td class="mono">9,741 B</td><td class="mono">$0.002 store · $0.0008 SKU</td></tr>
+            <tr><td><strong>WooCommerce Intel</strong></td><td><span class="mono">woocommerce.com</span> (profile + 5 Store API SKUs)</td><td><code>/wp-json/wc/store/v1/products</code></td><td class="mono">2,450 ms</td><td class="mono">4,250 B</td><td class="mono">$0.002 store · $0.0008 SKU</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Protocol Lessons From Real Production Endpoints</h2>
+      <ul>
+        <li><strong>Apple iTunes RSS User-Agent Sensitivity:</strong> Apple's <code>customerreviews</code> JSON feed returns empty entry arrays when queried with bot-like User-Agent headers and intermittently serves empty JSON on <code>sortby=mostrecent/json</code>. Falling back automatically to <code>sortby=mosthelpful/json</code> and <code>sortby=mostrecent/xml</code> kept review extraction reliable without switching to a headless browser.</li>
+        <li><strong>RFC 6890 CIDR Precision Matters for Hosted Blogs:</strong> Blanket-blocking <code>192.0.0.0/16</code> accidentally blocks WordPress VIP / Automattic public IPs (<code>192.0.66.x</code>). Narrowing the guard strictly to RFC 6890 reserved blocks (<code>192.0.0.0/24</code>, <code>192.0.2.0/24</code>, <code>192.88.99.0/24</code>, <code>192.168.0.0/16</code>) keeps private networks locked out while reaching hosted storefronts and newsletters reliably.</li>
+        <li><strong>Compact Structured Output Preserves Agent Context Windows:</strong> Every tool returns bounded payloads (4–14 KB) and writes a separate run-level <code>SUMMARY</code> key so MCP callers do not exhaust token budgets on raw DOM markup.</li>
+      </ul>
+
+      <h2>Available Tools</h2>
+      <p>Every extractor ships in two interchangeable runtimes: hosted <strong>Apify Standby MCP Actors</strong> with Pay-Per-Event pricing (<code>$0</code> start fee) and offline-capable <strong>Agensi Node 20+ CLI Skills</strong>. Browse the full matrix at <a href="../mcp/">caliberfoundry.com/mcp/</a>.</p>
+      <pre class="code-panel"><code>https://caliberfoundry--apple-app-store-aso-reviews-mcp.apify.actor/mcp
+https://caliberfoundry--shopify-woocommerce-store-intel-mcp.apify.actor/mcp
+https://caliberfoundry--b2b-website-contact-enricher-mcp.apify.actor/mcp</code></pre>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 Caliber Foundry &mdash; Product &amp; Data Engineering Studio</span>
+    <div class="header-actions">
+      <a href="../">Home</a>
+      <a href="./">All Insights</a>
+      <a href="../mcp/">MCP &amp; CLI Hub</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="mailto:engineering@caliberfoundry.com">engineering@caliberfoundry.com</a>
+    </div>
+  </footer>
+  <script src="../assets/js/cf-telemetry.js" defer></script>
+</body>
+</html>

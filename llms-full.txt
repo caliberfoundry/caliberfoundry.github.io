@@ -68,4 +68,8 @@ Catalog URL: https://caliberfoundry.com/mcp/
 - `io.github.caliberfoundry/technical-seo-geo-llms-auditor-mcp` (Apify + Registry + Agensi $19)
 - `io.github.caliberfoundry/substack-newsletter-posts-intel-mcp` (Registry + Agensi $15; Apify publication queued)
 
+Benchmarks & monographs:
+- https://caliberfoundry.com/insights/ai-search-readiness-llms-txt-benchmark-2026.html
+- https://caliberfoundry.com/insights/zero-browser-mcp-extraction-benchmark.html
+
 For licensing, support and written project scopes, contact engineering@caliberfoundry.com.

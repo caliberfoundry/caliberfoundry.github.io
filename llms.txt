@@ -19,4 +19,4 @@ Caliber Foundry builds software for evidence review, operations and training. Pr
 
 - [Caliber Foundry MCP & CLI Hub](https://caliberfoundry.com/mcp/) indexes 8 Streamable HTTP MCP servers in Official MCP Registry and Apify Store (`7/8` public, `1/8` queued) plus 8 standalone Node 20+ CLI skills on Agensi covering MCP OAuth 2.1 security, WordPress supply-chain risk, remote jobs aggregation, B2B contact enrichment, Shopify/WooCommerce catalog intelligence, Apple App Store ASO/reviews, Technical SEO/GEO/`llms.txt`, and Substack newsletter analytics.
 
-[Engineering guides](https://caliberfoundry.com/insights/)
+[Engineering guides](https://caliberfoundry.com/insights/) — includes [2026 AI-Search Readiness (/llms.txt) Benchmark](https://caliberfoundry.com/insights/ai-search-readiness-llms-txt-benchmark-2026.html) and [Zero-Browser MCP Data Extraction Benchmark](https://caliberfoundry.com/insights/zero-browser-mcp-extraction-benchmark.html).
