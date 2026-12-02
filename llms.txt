@@ -15,4 +15,8 @@ Caliber Foundry builds software for evidence review, operations and training. Pr
 - [DocuShield v2 PDF accessibility studio](https://caliberfoundry.com/docushield/) audits PDFs with veraPDF, preserves supported content during repair and provides a revised PDF and a JSON report. Reading order, table semantics and image descriptions require human review.
 - [DocuShield Pro licensing and sample audit](https://caliberfoundry.com/work/docushield.html) covers the free tier and the $299 one-time Gumroad license. Buyers activate Pro with their receipt key.
 
+## MCP Servers & Agent CLI Skills
+
+- [Caliber Foundry MCP & CLI Hub](https://caliberfoundry.com/mcp/) indexes 8 Streamable HTTP MCP servers in Official MCP Registry and Apify Store (`7/8` public, `1/8` queued) plus 8 standalone Node 20+ CLI skills on Agensi covering MCP OAuth 2.1 security, WordPress supply-chain risk, remote jobs aggregation, B2B contact enrichment, Shopify/WooCommerce catalog intelligence, Apple App Store ASO/reviews, Technical SEO/GEO/`llms.txt`, and Substack newsletter analytics.
+
 [Engineering guides](https://caliberfoundry.com/insights/)

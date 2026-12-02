@@ -55,4 +55,17 @@ Browser workbenches process the selected document or practice data locally. In C
 
 ## Contact
 
+## MCP Servers & Agent CLI Skills
+
+Catalog URL: https://caliberfoundry.com/mcp/
+
+- `io.github.caliberfoundry/mcp-oauth-security-auditor` (Apify + Registry + M8ven + Agensi Free)
+- `io.github.caliberfoundry/wordpress-supply-chain-risk-gate` (Apify + Registry + M8ven + Agensi $15)
+- `io.github.caliberfoundry/remote-jobs-aggregator-mcp` (Apify + Registry + Agensi $15)
+- `io.github.caliberfoundry/b2b-website-contact-enricher-mcp` (Apify + Registry + Agensi $19)
+- `io.github.caliberfoundry/shopify-woocommerce-store-intel-mcp` (Apify + Registry + Agensi $19)
+- `io.github.caliberfoundry/apple-app-store-aso-reviews-mcp` (Apify + Registry + Agensi $19)
+- `io.github.caliberfoundry/technical-seo-geo-llms-auditor-mcp` (Apify + Registry + Agensi $19)
+- `io.github.caliberfoundry/substack-newsletter-posts-intel-mcp` (Registry + Agensi $15; Apify publication queued)
+
 For licensing, support and written project scopes, contact engineering@caliberfoundry.com.

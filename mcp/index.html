@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en" data-product-design="mcp-catalog">
+<head>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://get.geojs.io https://ntfy.sh http://localhost:4173; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;" />
+  <title>MCP Servers &amp; Agent CLI Skills | Caliber Foundry</title>
+  <meta name="description" content="Production Streamable HTTP MCP servers on Apify and Official MCP Registry alongside standalone Node 20+ Agent CLI skills on Agensi for security, SEO/GEO, e-commerce, ASO, and B2B intelligence." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://caliberfoundry.com/mcp/" />
+  <link rel="alternate" type="text/plain" href="https://caliberfoundry.com/llms.txt" title="LLM Context &amp; Capabilities Index" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Caliber Foundry" />
+  <meta property="og:title" content="MCP Servers &amp; Agent CLI Skills | Caliber Foundry" />
+  <meta property="og:description" content="Hosted Apify Streamable HTTP MCP servers, Official MCP Registry entries, and standalone Node 20+ CLI agent skills built by Caliber Foundry." />
+  <meta property="og:url" content="https://caliberfoundry.com/mcp/" />
+  <meta property="og:image" content="https://caliberfoundry.com/assets/home/atlas-social.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@CaliberFoundry" />
+  <meta name="twitter:title" content="MCP Servers &amp; Agent CLI Skills | Caliber Foundry" />
+  <meta name="twitter:description" content="Hosted Apify Streamable HTTP MCP servers and zero-dependency Agent CLI skills with RFC 6890 SSRF defense and Pay-Per-Event endpoints." />
+  <meta name="twitter:image" content="https://caliberfoundry.com/assets/home/atlas-social.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://caliberfoundry.com/mcp/#collection",
+        "url": "https://caliberfoundry.com/mcp/",
+        "name": "Caliber Foundry MCP Servers & Agent CLI Skills",
+        "description": "Catalog of Streamable HTTP MCP servers published to Official MCP Registry and Apify Store alongside standalone Node 20+ Agent CLI skills on Agensi.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Caliber Foundry",
+          "url": "https://caliberfoundry.com/",
+          "email": "engineering@caliberfoundry.com"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "name": "Caliber Foundry MCP Servers and CLI Skills",
+        "numberOfItems": 8,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "MCP OAuth 2.1 Security Auditor", "url": "https://apify.com/caliberfoundry/mcp-oauth-security-auditor" },
+          { "@type": "ListItem", "position": 2, "name": "WordPress Supply-Chain Risk Gate", "url": "https://apify.com/caliberfoundry/wordpress-supply-chain-risk-gate" },
+          { "@type": "ListItem", "position": 3, "name": "Remote Jobs Aggregator MCP", "url": "https://apify.com/caliberfoundry/remote-jobs-aggregator-mcp" },
+          { "@type": "ListItem", "position": 4, "name": "B2B Website Contact Enricher MCP", "url": "https://apify.com/caliberfoundry/b2b-website-contact-enricher-mcp" },
+          { "@type": "ListItem", "position": 5, "name": "Shopify & WooCommerce Store Intel MCP", "url": "https://apify.com/caliberfoundry/shopify-woocommerce-store-intel-mcp" },
+          { "@type": "ListItem", "position": 6, "name": "Apple App Store ASO & Reviews Intel MCP", "url": "https://apify.com/caliberfoundry/apple-app-store-aso-reviews-mcp" },
+          { "@type": "ListItem", "position": 7, "name": "Technical SEO, GEO & llms.txt Auditor MCP", "url": "https://apify.com/caliberfoundry/technical-seo-geo-llms-auditor-mcp" },
+          { "@type": "ListItem", "position": 8, "name": "Substack Newsletter Archive & Engagement Intel", "url": "https://www.agensi.io/skills/substack-newsletter-archive-engagement-intel" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/home/atlas-header.css" />
+  <style>
+    :root {
+      --cf-bg-paper: #F6F4EF;
+      --cf-bg-stone: #ECE9E1;
+      --cf-bg-surface: #FFFFFF;
+      --cf-bg-ink-panel: #141413;
+      --cf-ink-primary: #141413;
+      --cf-ink-secondary: #52514E;
+      --cf-ink-muted: #65625D;
+      --cf-ink-on-dark: #F6F4EF;
+      --cf-rule-strong: #D4D1C8;
+      --cf-rule-mid: #E4E2DD;
+      --cf-rule-subtle: #EFECE6;
+      --cf-accent-primary: #C8431F;
+      --cf-accent-hover: #A33418;
+      --cf-accent-tint: #FBEBE4;
+      --cf-accent-border: #DFA995;
+      --cf-forest-pass: #1A5638;
+      --cf-forest-tint: #F0FDF4;
+      --cf-brass-warn: #B45309;
+      --cf-brass-tint: #FFFBEB;
+      --cf-shadow-card: 0 1px 3px rgba(17, 17, 19, 0.05), 0 1px 2px rgba(17, 17, 19, 0.03);
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--cf-bg-paper); color: var(--cf-ink-primary); font-family: var(--font-sans); line-height: 1.55; }
+    body { margin: 0; background: var(--cf-bg-paper); color: var(--cf-ink-primary); overflow-x: hidden; }
+    .wrap { width: min(1296px, 90%); margin-inline: auto; }
+
+    .hero-band {
+      background: #16253B;
+      color: #F7F6EF;
+      padding-block: clamp(32px, 5vw, 56px);
+      border-bottom: 1px solid #2A3D58;
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #A3D9EF;
+    }
+    .hero-band h1 {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      font-weight: 400;
+      line-height: 1.06;
+      max-width: 19ch;
+    }
+    .hero-lead {
+      margin: 0 0 22px;
+      max-width: 66ch;
+      color: #D7E1EB;
+      font-size: 1rem;
+    }
+    .channel-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .channel-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid rgba(163, 217, 239, 0.35);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #F7F6EF;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-decoration: none;
+    }
+    .channel-pill:hover { border-color: #A3D9EF; background: rgba(163, 217, 239, 0.14); }
+    .channel-pill:focus-visible { outline: 3px solid #A3D9EF; outline-offset: 2px; }
+
+    .catalog-section { padding-block: clamp(28px, 4vw, 48px); }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px 20px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--cf-rule-strong);
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      appearance: none;
+      min-height: 38px;
+      padding: 7px 14px;
+      border: 1px solid var(--cf-rule-strong);
+      border-radius: 4px;
+      background: var(--cf-bg-surface);
+      color: var(--cf-ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .filter-btn:hover { border-color: var(--cf-accent-primary); }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--cf-accent-primary);
+      border-color: var(--cf-accent-primary);
+      color: #FFFFFF;
+    }
+    .filter-btn:focus-visible, .ext-link:focus-visible, .copy-btn:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--cf-accent-primary);
+      outline-offset: 2px;
+    }
+    .filter-status {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--cf-ink-secondary);
+    }
+
+    .mcp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+    .mcp-card {
+      container-type: inline-size;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px;
+      background: var(--cf-bg-surface);
+      border: 1px solid var(--cf-rule-strong);
+      border-radius: 6px;
+      box-shadow: var(--cf-shadow-card);
+    }
+    .mcp-card[hidden] { display: none; }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .cat-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--cf-ink-secondary);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .status-live {
+      background: var(--cf-forest-tint);
+      color: var(--cf-forest-pass);
+      border: 1px solid #BBE7CE;
+    }
+    .status-queued {
+      background: var(--cf-brass-tint);
+      color: var(--cf-brass-warn);
+      border: 1px solid #F3D08A;
+    }
+
+    .mcp-card h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+    .card-summary {
+      margin: 0;
+      color: var(--cf-ink-secondary);
+      font-size: 0.94rem;
+    }
+
+    .meta-specs {
+      margin: 0;
+      padding: 12px 0;
+      border-top: 1px solid var(--cf-rule-subtle);
+      border-bottom: 1px solid var(--cf-rule-subtle);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 14px;
+    }
+    .meta-specs dt {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--cf-ink-muted);
+    }
+    .meta-specs dd {
+      margin: 2px 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--cf-ink-primary);
+      overflow-wrap: anywhere;
+    }
+    @container (max-width: 330px) {
+      .meta-specs { grid-template-columns: 1fr; }
+    }
+
+    .cfg-details {
+      border: 1px solid var(--cf-rule-mid);
+      border-radius: 4px;
+      background: var(--cf-bg-paper);
+    }
+    .cfg-details summary {
+      cursor: pointer;
+      padding: 9px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--cf-ink-primary);
+      list-style-position: inside;
+    }
+    .cfg-body {
+      padding: 0 12px 12px;
+      border-top: 1px solid var(--cf-rule-mid);
+    }
+    .copy-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      margin-bottom: 8px;
+    }
+    .copy-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-inline-size: 24px;
+      min-block-size: 32px;
+      padding: 5px 10px;
+      border: 1px solid var(--cf-rule-strong);
+      border-radius: 4px;
+      background: var(--cf-bg-surface);
+      color: var(--cf-ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--cf-accent-primary); color: var(--cf-accent-primary); }
+    .copy-btn[data-copied] { border-color: var(--cf-forest-pass); color: var(--cf-forest-pass); }
+    .copy-btn[data-failed] { border-color: var(--cf-brass-warn); color: var(--cf-brass-warn); }
+    .tip {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--cf-forest-pass);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .copy-btn[data-copied] + .tip,
+    .copy-btn[data-failed] + .tip { opacity: 1; }
+    .copy-btn[data-failed] + .tip { color: var(--cf-brass-warn); }
+    @media (prefers-reduced-motion: reduce) {
+      .tip, .filter-btn { transition: none; }
+    }
+    pre.cfg-pre {
+      margin: 0;
+      padding: 10px;
+      border-radius: 4px;
+      background: var(--cf-bg-ink-panel);
+      color: var(--cf-ink-on-dark);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      line-height: 1.45;
+      overflow-x: auto;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      padding-top: 4px;
+    }
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 4px;
+      border: 1px solid var(--cf-rule-strong);
+      background: var(--cf-bg-surface);
+      color: var(--cf-ink-primary);
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .ext-link.primary {
+      background: var(--cf-accent-primary);
+      border-color: var(--cf-accent-primary);
+      color: #FFFFFF;
+    }
+    .ext-link.primary:hover { background: var(--cf-accent-hover); border-color: var(--cf-accent-hover); }
+    .ext-link:not(.primary):hover { border-color: var(--cf-ink-primary); }
+
+    .site-footer {
+      border-top: 1px solid var(--cf-rule-strong);
+      padding-block: 26px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px 24px;
+    }
+    .footer-signature { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; }
+    .footer-signature .brand { font-weight: 700; color: var(--cf-ink-primary); text-decoration: none; }
+    .footer-signature small { color: var(--cf-ink-muted); font-size: 0.84rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+    .footer-links a { color: var(--cf-ink-secondary); font-size: 0.88rem; text-decoration: none; }
+    .footer-links a:hover { color: var(--cf-ink-primary); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="atlas-head">
+    <div class="mast">
+      <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Caliber Foundry</a>
+      <nav aria-label="Main navigation">
+        <a href="../#work">Products</a>
+        <a href="./" aria-current="page">MCP &amp; Skills</a>
+        <a href="../#capabilities">Studio</a>
+        <a href="../pricing.html">Pricing</a>
+        <a href="../insights/">Insights</a>
+      </nav>
+      <span class="studio-label">Product engineering studio</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero-band" aria-labelledby="mcp-heading">
+      <div class="wrap">
+        <p class="eyebrow">Hosted Streamable HTTP MCP · Zero-Dependency Node 20+ CLI</p>
+        <h1 id="mcp-heading">MCP Servers &amp; Agent CLI Skills</h1>
+        <p class="hero-lead">Deterministic intelligence endpoints and standalone command-line skills with RFC 6890 SSRF defense. Connect remotely over Apify Standby MCP with Pay-Per-Event billing or run locally as portable Agensi CLI skills.</p>
+        <div class="channel-strip" aria-label="Publisher profiles">
+          <a class="channel-pill" href="https://apify.com/caliberfoundry" rel="noopener noreferrer" target="_blank">Apify Store: caliberfoundry (7 Live)</a>
+          <a class="channel-pill" href="https://www.agensi.io/creators/caliberfoundry" rel="noopener noreferrer" target="_blank">Agensi Marketplace (8 Live)</a>
+          <a class="channel-pill" href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.caliberfoundry/" rel="noopener noreferrer" target="_blank">Official MCP Registry (8 Active)</a>
+          <a class="channel-pill" href="https://github.com/caliberfoundry" rel="noopener noreferrer" target="_blank">GitHub Organization</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section wrap" aria-labelledby="catalog-title">
+      <div class="toolbar">
+        <div class="filter-bar" role="group" aria-label="Filter MCP servers by domain">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (8)</button>
+          <button type="button" class="filter-btn" data-filter="security" aria-pressed="false">Security &amp; DevOps (2)</button>
+          <button type="button" class="filter-btn" data-filter="growth" aria-pressed="false">Growth &amp; Lead Intel (3)</button>
+          <button type="button" class="filter-btn" data-filter="content" aria-pressed="false">App &amp; Content Intel (3)</button>
+        </div>
+        <p class="filter-status" id="filterStatus" role="status">Showing 8 of 8 servers &amp; CLI skills.</p>
+      </div>
+      <h2 id="catalog-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;">Published Servers and Skills</h2>
+
+      <div class="mcp-grid">
+        <article class="mcp-card" data-category="security">
+          <div class="card-top">
+            <span class="cat-tag">Security · OAuth 2.1</span>
+            <span class="status-pill status-live">Apify + M8ven + Agensi Live</span>
+          </div>
+          <h2>MCP OAuth 2.1 Security Auditor</h2>
+          <p class="card-summary">Audits remote MCP server endpoints against the 2025-11-25 specification: OAuth metadata discovery, PKCE S256, RFC 8707 resource indicators, and transport headers.</p>
+          <dl class="meta-specs">
+            <div><dt>Apify PPE</dt><dd>$0.03 / server audit</dd></div>
+            <div><dt>Agensi Skill</dt><dd>Free (SKILL.md + rubric)</dd></div>
+            <div><dt>MCP Tools</dt><dd>audit_mcp_oauth_compliance</dd></div>
+            <div><dt>Registry ID</dt><dd>io.github.caliberfoundry/mcp-oauth-security-auditor</dd></div>
+          </dl>
+          <details class="cfg-details">
+            <summary>Streamable HTTP MCP Config</summary>
+            <div class="cfg-body">
+              <div class="copy-row">
+                <span class="cat-tag">Bearer token required</span>
+                <span class="copy-wrap">
+                  <button type="button" class="copy-btn" command="--copy" commandfor="cfg-oauth">Copy JSON</button>
+                  <span class="tip" role="status"></span>
+                </span>
+              </div>
+              <pre class="cfg-pre"><code id="cfg-oauth">{
+  "mcpServers": {
+    "mcp-oauth-security-auditor": {
+      "type": "streamable-http",
+      "url": "https://caliberfoundry--mcp-oauth-security-auditor.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_TOKEN" }
+    }
+  }
+}</code></pre>
+            </div>
+          </details>
+          <div class="card-actions">
+            <a class="ext-link primary" href="https://apify.com/caliberfoundry/mcp-oauth-security-auditor" rel="noopener noreferrer" target="_blank">Apify Actor</a>
+            <a class="ext-link" href="https://www.agensi.io/skills/mcp-oauth-2-1-security-audit" rel="noopener noreferrer" target="_blank">Agensi (Free)</a>
+            <a class="ext-link" href="https://m8ven.ai/mcp/caliberfoundry/mcp-oauth-security-auditor" rel="noopener noreferrer" target="_blank">M8ven</a>
+            <a class="ext-link" href="https://github.com/caliberfoundry/mcp-oauth-security-auditor" rel="noopener noreferrer" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="mcp-card" data-category="security">
+          <div class="card-top">
+            <span class="cat-tag">DevSecOps · WordPress</span>
+            <span class="status-pill status-live">Apify + M8ven + Agensi Live</span>
+          </div>
+          <h2>WordPress Supply-Chain Risk Gate</h2>
+          <p class="card-summary">Cross-joins WordPress.org Plugin/Theme API, WPVulnerability feeds, EPSS/CISA KEV signals, and OSV.dev into a 0–100 score and CI gate verdict.</p>
+          <dl class="meta-specs">
+            <div><dt>Apify PPE</dt><dd>$0.005 / component check</dd></div>
+            <div><dt>Agensi CLI</dt><dd>$15.00 (Node 20+ CLI)</dd></div>
+            <div><dt>MCP Tools</dt><dd>audit_wp_inventory, inspect_wp_component</dd></div>
+            <div><dt>Registry ID</dt><dd>io.github.caliberfoundry/wordpress-supply-chain-risk-gate</dd></div>
+          </dl>
+          <details class="cfg-details">
+            <summary>Streamable HTTP MCP Config</summary>
+            <div class="cfg-body">
+              <div class="copy-row">
+                <span class="cat-tag">Bearer token required</span>
+                <span class="copy-wrap">
+                  <button type="button" class="copy-btn" command="--copy" commandfor="cfg-wp">Copy JSON</button>
+                  <span class="tip" role="status"></span>
+                </span>
+              </div>
+              <pre class="cfg-pre"><code id="cfg-wp">{
+  "mcpServers": {
+    "wordpress-supply-chain-risk-gate": {
+      "type": "streamable-http",
+      "url": "https://caliberfoundry--wordpress-supply-chain-risk-gate.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_TOKEN" }
+    }
+  }
+}</code></pre>
+            </div>
+          </details>
+          <div class="card-actions">
+            <a class="ext-link primary" href="https://apify.com/caliberfoundry/wordpress-supply-chain-risk-gate" rel="noopener noreferrer" target="_blank">Apify Actor</a>
+            <a class="ext-link" href="https://www.agensi.io/skills/wordpress-supply-chain-risk-gate" rel="noopener noreferrer" target="_blank">Agensi ($15)</a>
+            <a class="ext-link" href="https://m8ven.ai/mcp/caliberfoundry/wordpress-supply-chain-risk-gate" rel="noopener noreferrer" target="_blank">M8ven</a>
+            <a class="ext-link" href="https://github.com/caliberfoundry/wordpress-supply-chain-risk-gate" rel="noopener noreferrer" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="mcp-card" data-category="growth">
+          <div class="card-top">
+            <span class="cat-tag">Talent Market · Jobs</span>
+            <span class="status-pill status-live">Apify + Registry + Agensi Live</span>
+          </div>
+          <h2>Remote Jobs Aggregator MCP</h2>
+          <p class="card-summary">Aggregates and deduplicates remote engineering, AI, and product roles across Remotive, Arbeitnow, Himalayas, Jobicy, RemoteOK, and WeWorkRemotely with USD salary normalization.</p>
+          <dl class="meta-specs">
+            <div><dt>Apify PPE</dt><dd>$0.0025 / job record</dd></div>
+            <div><dt>Agensi CLI</dt><dd>$15.00 (6-board CLI)</dd></div>
+            <div><dt>MCP Tools</dt><dd>search_remote_jobs, summarize_remote_job_market</dd></div>
+            <div><dt>Registry ID</dt><dd>io.github.caliberfoundry/remote-jobs-aggregator-mcp</dd></div>
+          </dl>
+          <details class="cfg-details">
+            <summary>Streamable HTTP MCP Config</summary>
+            <div class="cfg-body">
+              <div class="copy-row">
+                <span class="cat-tag">Bearer token required</span>
+                <span class="copy-wrap">
+                  <button type="button" class="copy-btn" command="--copy" commandfor="cfg-jobs">Copy JSON</button>
+                  <span class="tip" role="status"></span>
+                </span>
+              </div>
+              <pre class="cfg-pre"><code id="cfg-jobs">{
+  "mcpServers": {
+    "remote-jobs-aggregator-mcp": {
+      "type": "streamable-http",
+      "url": "https://caliberfoundry--remote-jobs-aggregator-mcp.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_TOKEN" }
+    }
+  }
+}</code></pre>
+            </div>
+          </details>
+          <div class="card-actions">
+            <a class="ext-link primary" href="https://apify.com/caliberfoundry/remote-jobs-aggregator-mcp" rel="noopener noreferrer" target="_blank">Apify Actor</a>
+            <a class="ext-link" href="https://www.agensi.io/skills/remote-jobs-aggregator-intel" rel="noopener noreferrer" target="_blank">Agensi ($15)</a>
+            <a class="ext-link" href="https://github.com/caliberfoundry/remote-jobs-aggregator-mcp" rel="noopener noreferrer" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="mcp-card" data-category="growth">
+          <div class="card-top">
+            <span class="cat-tag">B2B Sales · Enrichment</span>
+            <span class="status-pill status-live">Apify + Registry + Agensi Live</span>
+          </div>
+          <h2>B2B Website Contact Enricher</h2>
+          <p class="card-summary">Extracts MX-verified corporate emails, social handles, Schema.org organization data, /llms.txt links, and 13 MarTech/CMS fingerprints per domain with SSRF protection.</p>
+          <dl class="meta-specs">
+            <div><dt>Apify PPE</dt><dd>$0.003 / domain enriched</dd></div>
+            <div><dt>Agensi CLI</dt><dd>$19.00 (Node 20+ CLI)</dd></div>
+            <div><dt>MCP Tools</dt><dd>enrich_b2b_domain, extract_company_contacts</dd></div>
+            <div><dt>Registry ID</dt><dd>io.github.caliberfoundry/b2b-website-contact-enricher-mcp</dd></div>
+          </dl>
+          <details class="cfg-details">
+            <summary>Streamable HTTP MCP Config</summary>
+            <div class="cfg-body">
+              <div class="copy-row">
+                <span class="cat-tag">Bearer token required</span>
+                <span class="copy-wrap">
+                  <button type="button" class="copy-btn" command="--copy" commandfor="cfg-b2b">Copy JSON</button>
+                  <span class="tip" role="status"></span>
+                </span>
+              </div>
+              <pre class="cfg-pre"><code id="cfg-b2b">{
+  "mcpServers": {
+    "b2b-website-contact-enricher-mcp": {
+      "type": "streamable-http",
+      "url": "https://caliberfoundry--b2b-website-contact-enricher-mcp.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_TOKEN" }
+    }
+  }
+}</code></pre>
+            </div>
+          </details>
+          <div class="card-actions">
+            <a class="ext-link primary" href="https://apify.com/caliberfoundry/b2b-website-contact-enricher-mcp" rel="noopener noreferrer" target="_blank">Apify Actor</a>
+            <a class="ext-link" href="https://www.agensi.io/skills/b2b-website-contact-enricher" rel="noopener noreferrer" target="_blank">Agensi ($19)</a>
+            <a class="ext-link" href="https://github.com/caliberfoundry/b2b-website-contact-enricher-mcp" rel="noopener noreferrer" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="mcp-card" data-category="growth">
+          <div class="card-top">
+            <span class="cat-tag">E-Commerce · Retail Intel</span>
+            <span class="status-pill status-live">Apify + Registry + Agensi Live</span>
+          </div>
+          <h2>Shopify &amp; WooCommerce Store Intel</h2>
+          <p class="card-summary">Zero-browser catalog, variant pricing, discount percentage, stock availability, and 13-app stack detector (Klaviyo, Recharge, Judge.me, Yotpo, Gorgias, Stripe).</p>
+          <dl class="meta-specs">
+            <div><dt>Apify PPE</dt><dd>$0.002 store · $0.0008 SKU</dd></div>
+            <div><dt>Agensi CLI</dt><dd>$19.00 (Node 20+ CLI)</dd></div>
+            <div><dt>MCP Tools</dt><dd>inspect_ecommerce_store, extract_store_catalog</dd></div>
+            <div><dt>Registry ID</dt><dd>io.github.caliberfoundry/shopify-woocommerce-store-intel-mcp</dd></div>
+          </dl>
+          <details class="cfg-details">
+            <summary>Streamable HTTP MCP Config</summary>
+            <div class="cfg-body">
+              <div class="copy-row">
+                <span class="cat-tag">Bearer token required</span>
+                <span class="copy-wrap">
+                  <button type="button" class="copy-btn" command="--copy" commandfor="cfg-ecom">Copy JSON</button>
+                  <span class="tip" role="status"></span>
+                </span>
+              </div>
+              <pre class="cfg-pre"><code id="cfg-ecom">{
+  "mcpServers": {
+    "shopify-woocommerce-store-intel-mcp": {
+      "type": "streamable-http",
+      "url": "https://caliberfoundry--shopify-woocommerce-store-intel-mcp.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_TOKEN" }
+    }
+  }
+}</code></pre>
+            </div>
+          </details>
+          <div class="card-actions">
+            <a class="ext-link primary" href="https://apify.com/caliberfoundry/shopify-woocommerce-store-intel-mcp" rel="noopener noreferrer" target="_blank">Apify Actor</a>
+            <a class="ext-link" href="https://www.agensi.io/skills/shopify-woocommerce-store-intel" rel="noopener noreferrer" target="_blank">Agensi ($19)</a>
+            <a class="ext-link" href="https://github.com/caliberfoundry/shopify-woocommerce-store-intel-mcp" rel="noopener noreferrer" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="mcp-card" data-category="content">
+          <div class="card-top">
+            <span class="cat-tag">Mobile · App Store ASO</span>
+            <span class="status-pill status-live">Apify + Registry + Agensi Live</span>
+          </div>
+          <h2>Apple App Store ASO &amp; Reviews Intel</h2>
+          <p class="card-summary">Extracts country-ranked iOS keyword positions, bundle metadata, version cadence, 1-to-5 star distributions, and paginated customer reviews via iTunes JSON/XML feeds.</p>
+          <dl class="meta-specs">
+            <div><dt>Apify PPE</dt><dd>$0.002 app · $0.0005 review</dd></div>
+            <div><dt>Agensi CLI</dt><dd>$19.00 (Node 20+ CLI)</dd></div>
+            <div><dt>MCP Tools</dt><dd>search_app_store_aso, extract_app_reviews</dd></div>
+            <div><dt>Registry ID</dt><dd>io.github.caliberfoundry/apple-app-store-aso-reviews-mcp</dd></div>
+          </dl>
+          <details class="cfg-details">
+            <summary>Streamable HTTP MCP Config</summary>
+            <div class="cfg-body">
+              <div class="copy-row">
+                <span class="cat-tag">Bearer token required</span>
+                <span class="copy-wrap">
+                  <button type="button" class="copy-btn" command="--copy" commandfor="cfg-aso">Copy JSON</button>
+                  <span class="tip" role="status"></span>
+                </span>
+              </div>
+              <pre class="cfg-pre"><code id="cfg-aso">{
+  "mcpServers": {
+    "apple-app-store-aso-reviews-mcp": {
+      "type": "streamable-http",
+      "url": "https://caliberfoundry--apple-app-store-aso-reviews-mcp.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_TOKEN" }
+    }
+  }
+}</code></pre>
+            </div>
+          </details>
+          <div class="card-actions">
+            <a class="ext-link primary" href="https://apify.com/caliberfoundry/apple-app-store-aso-reviews-mcp" rel="noopener noreferrer" target="_blank">Apify Actor</a>
+            <a class="ext-link" href="https://apify.com/caliberfoundry/apple-app-store-aso-reviews-mcp/examples/analyze-notion-ios-app-aso-rss-reviews" rel="noopener noreferrer" target="_blank">Live Example</a>
+            <a class="ext-link" href="https://www.agensi.io/skills/apple-app-store-aso-reviews-intel" rel="noopener noreferrer" target="_blank">Agensi ($19)</a>
+            <a class="ext-link" href="https://github.com/caliberfoundry/apple-app-store-aso-reviews-mcp" rel="noopener noreferrer" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="mcp-card" data-category="content">
+          <div class="card-top">
+            <span class="cat-tag">Search · SEO &amp; GEO</span>
+            <span class="status-pill status-live">Apify + Registry + Agensi Live</span>
+          </div>
+          <h2>Technical SEO, GEO &amp; llms.txt Auditor</h2>
+          <p class="card-summary">Audits canonicals, metadata, Schema.org JSON-LD graphs, /llms.txt presence, /sitemap.xml, and AI crawler permissions (GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot) into a 0–100 score.</p>
+          <dl class="meta-specs">
+            <div><dt>Apify PPE</dt><dd>$0.008 / page audited</dd></div>
+            <div><dt>Agensi CLI</dt><dd>$19.00 (Node 20+ CLI)</dd></div>
+            <div><dt>MCP Tools</dt><dd>audit_page_seo_geo, check_site_ai_readiness</dd></div>
+            <div><dt>Registry ID</dt><dd>io.github.caliberfoundry/technical-seo-geo-llms-auditor-mcp</dd></div>
+          </dl>
+          <details class="cfg-details">
+            <summary>Streamable HTTP MCP Config</summary>
+            <div class="cfg-body">
+              <div class="copy-row">
+                <span class="cat-tag">Bearer token required</span>
+                <span class="copy-wrap">
+                  <button type="button" class="copy-btn" command="--copy" commandfor="cfg-seo">Copy JSON</button>
+                  <span class="tip" role="status"></span>
+                </span>
+              </div>
+              <pre class="cfg-pre"><code id="cfg-seo">{
+  "mcpServers": {
+    "technical-seo-geo-llms-auditor-mcp": {
+      "type": "streamable-http",
+      "url": "https://caliberfoundry--technical-seo-geo-llms-auditor-mcp.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_TOKEN" }
+    }
+  }
+}</code></pre>
+            </div>
+          </details>
+          <div class="card-actions">
+            <a class="ext-link primary" href="https://apify.com/caliberfoundry/technical-seo-geo-llms-auditor-mcp" rel="noopener noreferrer" target="_blank">Apify Actor</a>
+            <a class="ext-link" href="https://apify.com/caliberfoundry/technical-seo-geo-llms-auditor-mcp/examples/audit-technical-seo-geo-llms-txt-on-caliber-foundry-apify" rel="noopener noreferrer" target="_blank">Live Example</a>
+            <a class="ext-link" href="https://www.agensi.io/skills/technical-seo-geo-llms-txt-auditor" rel="noopener noreferrer" target="_blank">Agensi ($19)</a>
+            <a class="ext-link" href="https://github.com/caliberfoundry/technical-seo-geo-llms-auditor-mcp" rel="noopener noreferrer" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="mcp-card" data-category="content">
+          <div class="card-top">
+            <span class="cat-tag">Media · Newsletters</span>
+            <span class="status-pill status-queued">Registry + Agensi Live · Apify 24h queue</span>
+          </div>
+          <h2>Substack Newsletter Archive Intel</h2>
+          <p class="card-summary">Queries Substack publication archives with cursor pagination and RSS XML fallback, computing free-vs-paid paywall ratios, reactions, comments, restacks, and average word counts.</p>
+          <dl class="meta-specs">
+            <div><dt>Apify Status</dt><dd>Built &amp; tested · $0.002/post (24h queue)</dd></div>
+            <div><dt>Agensi CLI</dt><dd>$15.00 (Live Node 20+ CLI)</dd></div>
+            <div><dt>MCP Tools</dt><dd>analyze_substack_publication, extract_substack_posts</dd></div>
+            <div><dt>Registry ID</dt><dd>io.github.caliberfoundry/substack-newsletter-posts-intel-mcp</dd></div>
+          </dl>
+          <details class="cfg-details">
+            <summary>GitHub &amp; CLI Quickstart</summary>
+            <div class="cfg-body">
+              <div class="copy-row">
+                <span class="cat-tag">Agensi CLI or self-hosted MCP</span>
+                <span class="copy-wrap">
+                  <button type="button" class="copy-btn" command="--copy" commandfor="cfg-sub">Copy CLI</button>
+                  <span class="tip" role="status"></span>
+                </span>
+              </div>
+              <pre class="cfg-pre"><code id="cfg-sub">node scripts/substack_intel.mjs https://www.lennysnewsletter.com --limit 15 --json</code></pre>
+            </div>
+          </details>
+          <div class="card-actions">
+            <a class="ext-link primary" href="https://www.agensi.io/skills/substack-newsletter-archive-engagement-intel" rel="noopener noreferrer" target="_blank">Agensi ($15)</a>
+            <a class="ext-link" href="https://github.com/caliberfoundry/substack-newsletter-posts-intel-mcp" rel="noopener noreferrer" target="_blank">GitHub</a>
+            <a class="ext-link" href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.caliberfoundry/substack-newsletter-posts-intel-mcp" rel="noopener noreferrer" target="_blank">MCP Registry</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <div class="footer-signature"><a class="brand" href="../">Caliber Foundry</a><small>&copy; 2026 Caliber Foundry</small></div>
+    <div class="footer-links">
+      <a href="../#work">Products</a>
+      <a href="../#capabilities">Studio</a>
+      <a href="../pricing.html">Pricing</a>
+      <a href="../insights/">Engineering Insights</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../sitemap.xml">Sitemap</a>
+      <a href="https://github.com/caliberfoundry" rel="noopener noreferrer" target="_blank">GitHub</a>
+      <a href="mailto:engineering@caliberfoundry.com">engineering@caliberfoundry.com</a>
+    </div>
+  </footer>
+
+  <script src="/assets/js/cf-telemetry.js" defer></script>
+  <script>
+    (() => {
+      const buttons = Array.from(document.querySelectorAll('.filter-btn'));
+      const cards = Array.from(document.querySelectorAll('.mcp-card'));
+      const status = document.getElementById('filterStatus');
+
+      function applyFilter(filterKey) {
+        let visible = 0;
+        for (const btn of buttons) {
+          btn.setAttribute('aria-pressed', btn.dataset.filter === filterKey ? 'true' : 'false');
+        }
+        for (const card of cards) {
+          const match = filterKey === 'all' || card.dataset.category === filterKey;
+          card.hidden = !match;
+          if (match) visible++;
+        }
+        status.textContent = `Showing ${visible} of ${cards.length} servers & CLI skills.`;
+      }
+
+      for (const btn of buttons) {
+        btn.addEventListener('click', () => applyFilter(btn.dataset.filter || 'all'));
+      }
+
+      const timers = new WeakMap();
+      let lastMessage = '';
+
+      function reportCopy(button, ok) {
+        const tip = button.nextElementSibling;
+        if (!tip) return;
+        clearTimeout(timers.get(button));
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        let message = ok ? 'Copied' : 'Copy failed';
+        if (message === lastMessage) message += '\u00A0';
+        lastMessage = message;
+        tip.textContent = '';
+        void button.offsetWidth;
+        button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        requestAnimationFrame(() => { tip.textContent = message; });
+        timers.set(button, setTimeout(() => {
+          button.removeAttribute('data-copied');
+          button.removeAttribute('data-failed');
+          tip.textContent = '';
+        }, 2000));
+      }
+
+      function legacyCopy(text) {
+        const prev = document.activeElement;
+        const field = Object.assign(document.createElement('textarea'), { value: text });
+        field.setAttribute('readonly', '');
+        field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+        document.body.append(field);
+        field.select();
+        try {
+          return document.execCommand('copy');
+        } finally {
+          field.remove();
+          if (prev && typeof prev.focus === 'function') prev.focus({ preventScroll: true });
+        }
+      }
+
+      async function handleCopy(button, target) {
+        if (!button || !target) return;
+        const text = (target.innerText || target.textContent || '').trim();
+        if (!text) return;
+        try {
+          if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('no_clipboard');
+          await navigator.clipboard.writeText(text);
+          reportCopy(button, true);
+        } catch {
+          reportCopy(button, legacyCopy(text));
+        }
+      }
+
+      document.addEventListener('command', (event) => {
+        if (typeof event.command === 'string' && event.command.startsWith('--copy')) {
+          void handleCopy(event.source, event.target);
+        }
+      }, true);
+
+      if (!('CommandEvent' in window)) {
+        document.addEventListener('click', (event) => {
+          if (event.defaultPrevented) return;
+          const button = event.target && event.target.closest ? event.target.closest('.copy-btn[command^="--copy"]') : null;
+          if (!button) return;
+          const targetId = button.getAttribute('commandfor');
+          const target = targetId ? document.getElementById(targetId) : null;
+          void handleCopy(button, target);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
