@@ -66,7 +66,10 @@ Catalog URL: https://caliberfoundry.com/mcp/
 - `io.github.caliberfoundry/shopify-woocommerce-store-intel-mcp` (Apify + Registry + Agensi $19)
 - `io.github.caliberfoundry/apple-app-store-aso-reviews-mcp` (Apify + Registry + Agensi $19)
 - `io.github.caliberfoundry/technical-seo-geo-llms-auditor-mcp` (Apify + Registry + Agensi $19)
-- `io.github.caliberfoundry/substack-newsletter-posts-intel-mcp` (Registry + Agensi $15; Apify publication queued)
+- `io.github.caliberfoundry/substack-newsletter-posts-intel-mcp` (Registry + M8ven + Agensi $15; Apify publication queued)
+- `io.github.caliberfoundry/sec-edgar-filings-insider-mcp` (Registry + M8ven + Agensi $19; Apify publication queued)
+- `io.github.caliberfoundry/email-deliverability-dmarc-ssl-mcp` (Registry + M8ven + Agensi $19; Apify publication queued)
+- `io.github.caliberfoundry/podcast-rss-host-emails-mcp` (Registry + M8ven + Agensi $19; Apify publication queued)
 
 Benchmarks & monographs:
 - https://caliberfoundry.com/insights/ai-search-readiness-llms-txt-benchmark-2026.html
