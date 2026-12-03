@@ -72,6 +72,7 @@ Catalog URL: https://caliberfoundry.com/mcp/
 - `io.github.caliberfoundry/podcast-rss-host-emails-mcp` (Apify https://caliberfoundry--podcast-rss-host-emails-mcp.apify.actor/mcp + Registry + Glama + M8ven + Agensi $19)
 
 Benchmarks & monographs:
+- https://caliberfoundry.com/insights/email-deliverability-dmarc-tls-saas-benchmark-2026.html
 - https://caliberfoundry.com/insights/ai-search-readiness-llms-txt-benchmark-2026.html
 - https://caliberfoundry.com/insights/zero-browser-mcp-extraction-benchmark.html
 
